@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The DynaZTy — 2026 Mock Draft</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --espn-red: #d00;
+      --espn-dark: #121212;
+      --espn-card: #1a1a1a;
+      --espn-border: #2a2a2a;
+      --espn-text: #f0f0f0;
+      --espn-muted: #999;
+      --espn-accent: #ff4136;
+      --espn-gold: #f5c518;
+      --qb-color: #e74c3c;
+      --rb-color: #27ae60;
+      --wr-color: #2980b9;
+      --te-color: #f39c12;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--espn-dark);
+      color: var(--espn-text);
+      min-height: 100vh;
+    }
+
+    /* ── Top Bar ── */
+    .top-bar {
+      background: var(--espn-red);
+      padding: 6px 0;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: #fff;
+    }
+
+    /* ── Nav ── */
+    .nav {
+      background: #000;
+      border-bottom: 1px solid var(--espn-border);
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      height: 48px;
+      gap: 32px;
+    }
+    .nav-brand {
+      font-size: 20px;
+      font-weight: 900;
+      letter-spacing: -0.5px;
+      color: #fff;
+    }
+    .nav-brand span { color: var(--espn-red); }
+    .nav-links { display: flex; gap: 24px; }
+    .nav-links a {
+      color: var(--espn-muted);
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      transition: color .2s;
+    }
+    .nav-links a:hover, .nav-links a.active { color: #fff; }
+
+    /* ── Hero ── */
+    .hero {
+      background: linear-gradient(135deg, #1a0000 0%, #0d0d0d 50%, #001a0d 100%);
+      border-bottom: 3px solid var(--espn-red);
+      padding: 48px 24px 40px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.02'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      opacity: 0.5;
+    }
+    .hero-content { position: relative; z-index: 1; }
+    .league-badge {
+      display: inline-block;
+      background: var(--espn-red);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      padding: 4px 14px;
+      border-radius: 2px;
+      margin-bottom: 16px;
+    }
+    .hero h1 {
+      font-size: clamp(36px, 6vw, 56px);
+      font-weight: 900;
+      letter-spacing: -1.5px;
+      line-height: 1.1;
+      margin-bottom: 6px;
+    }
+    .hero h1 .accent { color: var(--espn-red); }
+    .hero-sub {
+      font-size: 18px;
+      color: var(--espn-muted);
+      font-weight: 500;
+      margin-bottom: 20px;
+    }
+    .hero-meta {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .hero-meta-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      color: var(--espn-muted);
+    }
+    .hero-meta-item svg { width: 14px; height: 14px; fill: var(--espn-red); }
+
+    /* ── Analyst Banner ── */
+    .analyst-banner {
+      background: var(--espn-card);
+      border: 1px solid var(--espn-border);
+      border-radius: 8px;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      max-width: 900px;
+      margin: -20px auto 0;
+      position: relative;
+      z-index: 2;
+    }
+    .analyst-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--espn-red), #ff6b35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      font-weight: 800;
+      color: #fff;
+      flex-shrink: 0;
+    }
+    .analyst-info { flex: 1; }
+    .analyst-name {
+      font-size: 15px;
+      font-weight: 700;
+      color: #fff;
+    }
+    .analyst-title {
+      font-size: 12px;
+      color: var(--espn-muted);
+      font-weight: 500;
+    }
+    .analyst-tag {
+      background: rgba(208,0,0,0.15);
+      color: var(--espn-red);
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      padding: 4px 10px;
+      border-radius: 3px;
+      border: 1px solid rgba(208,0,0,0.3);
+    }
+
+    /* ── Draft Board ── */
+    .draft-section {
+      max-width: 900px;
+      margin: 32px auto;
+      padding: 0 24px;
+    }
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .section-header .bar {
+      width: 4px;
+      height: 24px;
+      background: var(--espn-red);
+      border-radius: 2px;
+    }
+    .section-header h2 {
+      font-size: 20px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: -0.3px;
+    }
+
+    .draft-list { display: flex; flex-direction: column; gap: 6px; }
+
+    .pick-card {
+      background: var(--espn-card);
+      border: 1px solid var(--espn-border);
+      border-radius: 8px;
+      display: grid;
+      grid-template-columns: 56px 1fr auto;
+      align-items: center;
+      overflow: hidden;
+      transition: transform .15s, border-color .15s, box-shadow .15s;
+      cursor: default;
+    }
+    .pick-card:hover {
+      transform: translateX(4px);
+      border-color: #444;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    }
+
+    .pick-number {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      font-weight: 900;
+      color: #fff;
+      height: 100%;
+      background: rgba(255,255,255,0.03);
+      border-right: 1px solid var(--espn-border);
+      min-height: 64px;
+    }
+
+    .pick-info {
+      padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .pick-player {
+      font-size: 16px;
+      font-weight: 700;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .pos-badge {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 3px;
+      letter-spacing: 0.5px;
+    }
+    .pos-QB { background: rgba(231,76,60,0.2); color: var(--qb-color); }
+    .pos-RB { background: rgba(39,174,96,0.2); color: var(--rb-color); }
+    .pos-WR { background: rgba(41,128,185,0.2); color: var(--wr-color); }
+    .pos-TE { background: rgba(243,156,18,0.2); color: var(--te-color); }
+
+    .pick-team {
+      font-size: 12px;
+      color: var(--espn-muted);
+      font-weight: 500;
+    }
+
+    .pick-round-label {
+      padding: 12px 20px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--espn-muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      text-align: right;
+    }
+
+    /* ── Summary ── */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin-top: 24px;
+    }
+    .summary-card {
+      background: var(--espn-card);
+      border: 1px solid var(--espn-border);
+      border-radius: 8px;
+      padding: 20px;
+      text-align: center;
+    }
+    .summary-card .big {
+      font-size: 32px;
+      font-weight: 900;
+      color: #fff;
+    }
+    .summary-card .label {
+      font-size: 11px;
+      color: var(--espn-muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-top: 4px;
+      font-weight: 600;
+    }
+    .summary-card .big.rb { color: var(--rb-color); }
+    .summary-card .big.wr { color: var(--wr-color); }
+    .summary-card .big.qb { color: var(--qb-color); }
+    .summary-card .big.te { color: var(--te-color); }
+
+    /* ── Footer ── */
+    footer {
+      text-align: center;
+      padding: 40px 24px;
+      border-top: 1px solid var(--espn-border);
+      margin-top: 48px;
+    }
+    footer p {
+      font-size: 12px;
+      color: var(--espn-muted);
+    }
+    footer .brand {
+      font-weight: 800;
+      color: var(--espn-red);
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 600px) {
+      .nav { padding: 0 12px; gap: 16px; }
+      .nav-links { gap: 12px; }
+      .hero { padding: 32px 16px 28px; }
+      .analyst-banner { flex-direction: column; text-align: center; margin: -16px 16px 0; }
+      .draft-section { padding: 0 12px; }
+      .pick-card { grid-template-columns: 44px 1fr auto; }
+      .pick-number { font-size: 15px; }
+      .pick-player { font-size: 14px; }
+      .pick-round-label { padding: 12px; font-size: 10px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Bar -->
+  <div class="top-bar">The DynaZTy Fantasy Football</div>
+
+  <!-- Nav -->
+  <nav class="nav">
+    <div class="nav-brand"><span>DZ</span>DRAFT</div>
+    <div class="nav-links">
+      <a href="#" class="active">Mock Draft</a>
+      <a href="#">Results</a>
+      <a href="#">Analysis</a>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="league-badge">Exclusive Mock</div>
+      <h1>2026 <span class="accent">Mock Draft</span></h1>
+      <p class="hero-sub">The DynaZTy — Round 1 Selections</p>
+      <div class="hero-meta">
+        <div class="hero-meta-item">
+          <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+          12 Picks
+        </div>
+        <div class="hero-meta-item">
+          <svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+          8 Teams
+        </div>
+        <div class="hero-meta-item">
+          <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>
+          February 2026
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Analyst Banner -->
+  <div class="analyst-banner">
+    <div class="analyst-avatar">AC</div>
+    <div class="analyst-info">
+      <div class="analyst-name">Adrian Charania</div>
+      <div class="analyst-title">Senior Fantasy Analyst — The DynaZTy</div>
+    </div>
+    <div class="analyst-tag">Mock Draft</div>
+  </div>
+
+  <!-- Draft Picks -->
+  <section class="draft-section">
+    <div class="section-header">
+      <div class="bar"></div>
+      <h2>Round 1 Selections</h2>
+    </div>
+
+    <div class="draft-list" id="draftList"></div>
+  </section>
+
+  <!-- Summary -->
+  <section class="draft-section">
+    <div class="section-header">
+      <div class="bar"></div>
+      <h2>Position Breakdown</h2>
+    </div>
+    <div class="summary-grid">
+      <div class="summary-card">
+        <div class="big rb">4</div>
+        <div class="label">Running Backs</div>
+      </div>
+      <div class="summary-card">
+        <div class="big wr">6</div>
+        <div class="label">Wide Receivers</div>
+      </div>
+      <div class="summary-card">
+        <div class="big qb">1</div>
+        <div class="label">Quarterbacks</div>
+      </div>
+      <div class="summary-card">
+        <div class="big te">1</div>
+        <div class="label">Tight Ends</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2026 <span class="brand">The DynaZTy</span> &mdash; Mock Draft by Adrian Charania</p>
+  </footer>
+
+  <script>
+    const picks = [
+      { pick: 1,  team: "Cock Bowers",          player: "Jeremiyah Love",  pos: "RB" },
+      { pick: 2,  team: "Expiring Goods",        player: "Makai Lemon",     pos: "WR" },
+      { pick: 3,  team: "Doosboys",              player: "Carnell Tate",    pos: "WR" },
+      { pick: 4,  team: "Doosboys",              player: "Jordyn Tyson",    pos: "WR" },
+      { pick: 5,  team: "The Dukes",             player: "Fernando Mendoza",pos: "QB" },
+      { pick: 6,  team: "Winston's Warriors",    player: "Kenyon Sadiq",    pos: "TE" },
+      { pick: 7,  team: "Lil Peanut's Padres",   player: "Jonah Coleman",   pos: "RB" },
+      { pick: 8,  team: "The Dukes",             player: "Denzel Boston",   pos: "WR" },
+      { pick: 9,  team: "Highland Hawgs",         player: "Emmett Johnson",  pos: "RB" },
+      { pick: 10, team: "Cock Bowers",           player: "KC Concepcion",   pos: "WR" },
+      { pick: 11, team: "Expiring Goods",        player: "Jadarian Price",  pos: "RB" },
+      { pick: 12, team: "Kilpatty Vegas",        player: "Chris Brazzell",  pos: "WR" },
+    ];
+
+    const list = document.getElementById('draftList');
+
+    picks.forEach((p, i) => {
+      const card = document.createElement('div');
+      card.className = 'pick-card';
+      card.style.animationDelay = `${i * 60}ms`;
+      card.innerHTML = `
+        <div class="pick-number">${p.pick}</div>
+        <div class="pick-info">
+          <div class="pick-player">
+            ${p.player}
+            <span class="pos-badge pos-${p.pos}">${p.pos}</span>
+          </div>
+          <div class="pick-team">${p.team}</div>
+        </div>
+        <div class="pick-round-label">RD 1 &bull; Pick ${p.pick}</div>
+      `;
+      list.appendChild(card);
+    });
+
+    /* Simple stagger-in animation */
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.style.opacity = '1';
+          e.target.style.transform = 'translateY(0)';
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.pick-card').forEach((card, i) => {
+      card.style.opacity = '0';
+      card.style.transform = 'translateY(16px)';
+      card.style.transition = `opacity .4s ${i * 60}ms, transform .4s ${i * 60}ms`;
+      observer.observe(card);
+    });
+  </script>
+
+</body>
+</html>
